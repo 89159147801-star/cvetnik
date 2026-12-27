@@ -1,414 +1,167 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Онлайн-подбор цветника — Дендрологический калькулятор</title>
-  <style>
-    :root {
-      --bg: #F7F5F0;
-      --surface: #FFFFFF;
-      --surface-soft: #EFECE4;
-      --primary: #4A6B53;
-      --primary-hover: #3B5643;
-      --primary-light: #E6EDE8;
-      --text: #2A312C;
-      --text-muted: #5F6B63;
-      --border: #DCD7CB;
-      --warn-bg: #FDF4E7;
-      --warn-text: #8A5A19;
-      --radius: 14px;
-      --shadow: 0 8px 24px rgba(42, 49, 44, 0.06);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding: 20px 16px 48px;
-    }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
-    header .badge {
-      display: inline-block;
-      background: var(--primary-light);
-      color: var(--primary);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    header h1 {
-      font-size: 28px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-
-    header p {
-      color: var(--text-muted);
-      font-size: 15px;
-      max-width: 640px;
-      margin: 0 auto;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
-      margin-bottom: 24px;
-    }
-
-    .section-title {
-      font-size: 17px;
-      font-weight: 600;
-      margin-bottom: 16px;
-      color: var(--primary);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
-    .grid .field {
-      margin-bottom: 0;
-    }
-
-    label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .hint {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    select, input[type="number"], textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 14px;
-      font-family: inherit;
-      color: var(--text);
-      background: #FCFBF9;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    select:focus, input:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(74, 107, 83, 0.14);
-      background: #FFF;
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 68px;
-    }
-
-    .checkbox-row {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 8px;
-      padding-top: 14px;
-      border-top: 1px solid var(--surface-soft);
-    }
-
-    .check-label {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .check-label input {
-      width: 17px;
-      height: 17px;
-      accent-color: var(--primary);
-      cursor: pointer;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 20px;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 600;
-      padding: 12px 22px;
-      font-family: inherit;
-      transition: all 0.2s;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #FFF;
-      flex: 1;
-      min-width: 240px;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      background: var(--surface-soft);
-      color: var(--text);
-    }
-
-    .btn-secondary:hover {
-      background: #E4DFD3;
-    }
-
-    .results-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .summary-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .pill {
-      background: var(--primary-light);
-      color: var(--primary);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 8px;
-    }
-
-    .warning-box {
-      background: var(--warn-bg);
-      color: var(--warn-text);
-      border-left: 4px solid #D99B43;
-      padding: 12px 16px;
-      border-radius: 8px;
-      font-size: 13px;
-      margin-bottom: 18px;
-    }
-
-    .tier-block {
-      margin-bottom: 22px;
-    }
-
-    .tier-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-      background: var(--surface-soft);
-      padding: 8px 14px;
-      border-radius: 8px;
-      margin-bottom: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
-
-    th {
-      text-align: left;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--text-muted);
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    td {
-      padding: 11px 10px;
-      border-bottom: 1px solid var(--surface-soft);
-      vertical-align: top;
-    }
-
-    .plant-name {
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .plant-lat {
-      font-size: 12px;
-      font-style: italic;
-      color: var(--text-muted);
-    }
-
-    .user-tag {
-      display: inline-block;
-      background: #E3EFE6;
-      color: #2E5A3B;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 5px;
-      margin-left: 6px;
-    }
-
-    .qty-cell {
-      font-weight: 700;
-      color: var(--primary);
-      white-space: nowrap;
-      font-size: 15px;
-    }
-
-    .calc-note {
-      font-size: 11px;
-      color: var(--text-muted);
-      display: block;
-      font-weight: 400;
-    }
-
-    .total-bar {
-      background: var(--primary-light);
-      border-radius: 10px;
-      padding: 14px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      font-weight: 600;
-    }
-
-    .copy-toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--primary);
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-size: 14px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.18);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s;
-    }
-
-    .copy-toast.show { opacity: 1; }
-
-    @media (max-width: 640px) {
-      th:nth-child(3), td:nth-child(3) { display: none; }
-      header h1 { font-size: 22px; }
-      .card { padding: 16px; }
-    }
-
-    @media print {
-      body { background: #fff; padding: 0; }
-      .no-print { display: none !important; }
-      .card { box-shadow: none; border: 1px solid #ccc; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Онлайн-подбор цветника</title>
+<style>
+:root{--bg:#F7F5F0;--card:#FFF;--soft:#EFECE4;--p:#4A6B53;--ph:#3B5643;--pl:#E6EDE8;--t:#2A312C;--m:#5F6B63;--b:#DCD7CB}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--t);line-height:1.5;padding:20px 14px 48px}
+.wrap{max-width:940px;margin:0 auto}
+header{text-align:center;margin-bottom:24px}
+.badge{display:inline-block;background:var(--pl);color:var(--p);font-size:13px;font-weight:600;padding:5px 14px;border-radius:99px;margin-bottom:8px}
+h1{font-size:26px;margin-bottom:6px}
+header p{color:var(--m);font-size:15px;max-width:620px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--b);border-radius:14px;padding:22px;box-shadow:0 6px 20px rgba(42,49,44,.06);margin-bottom:20px}
+.stitle{font-size:17px;font-weight:700;color:var(--p);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:14px}
+.f{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.grid .f{margin-bottom:0}
+label{font-size:13px;font-weight:600}
+.hint{font-size:12px;color:var(--m)}
+select,input[type=number],textarea{width:100%;padding:10px 12px;border:1px solid var(--b);border-radius:10px;font-size:14px;font-family:inherit;background:#FCFBF9;color:var(--t)}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--p);background:#FFF}
+textarea{min-height:64px;resize:vertical}
+.checks{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid var(--soft)}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.chk input{width:17px;height:17px;accent-color:var(--p)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button{cursor:pointer;border:none;border-radius:10px;font-size:15px;font-weight:600;padding:12px 20px;font-family:inherit}
+.bp{background:var(--p);color:#FFF;flex:1;min-width:230px}
+.bp:hover{background:var(--ph)}
+.bs{background:var(--soft);color:var(--t)}
+.bs:hover{background:#E3DDD0}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.pill{background:var(--pl);color:var(--p);font-size:13px;font-weight:600;padding:5px 11px;border-radius:8px}
+.warn{background:#FDF4E7;color:#8A5A19;border-left:4px solid #D99B43;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:14px}
+.tier{margin-bottom:20px}
+.ttitle{font-size:15px;font-weight:700;background:var(--soft);padding:8px 12px;border-radius:8px;margin-bottom:8px;display:flex;flex-wrap:wrap;justify-content:space-between}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11px;text-transform:uppercase;color:var(--m);padding:7px 8px;border-bottom:1px solid var(--b)}
+td{padding:10px 8px;border-bottom:1px solid var(--soft);vertical-align:top}
+.pname{font-weight:600}
+.plat{font-size:12px;font-style:italic;color:var(--m)}
+.utag{background:#E3EFE6;color:#2E5A3B;font-size:11px;font-weight:600;padding:2px 6px;border-radius:4px;margin-left:5px}
+.qty{font-weight:700;color:var(--p);text-align:right;white-space:nowrap;font-size:15px}
+.cnote{display:block;font-size:11px;font-weight:400;color:var(--m)}
+.tot{background:var(--pl);border-radius:10px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--p);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.show{opacity:1}
+@media(max-width:640px){th:nth-child(3),td:nth-child(3){display:none}}
+@media print{.noprint{display:none!important}body{background:#fff;padding:0}.card{box-shadow:none}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="badge">Дендрологический подбор ассортимента</div>
-      <h1>Калькулятор цветника по условиям участка</h1>
-      <p>Укажите параметры места, желаемую гамму и площадь — система подберёт устойчивые растения по ярусам и рассчитает точное количество штук.</p>
-    </header>
+<div class="wrap">
+<header>
+  <div class="badge">Дендрологический подбор ассортимента</div>
+  <h1>Калькулятор цветника по условиям участка</h1>
+  <p>Укажите параметры места, желаемую гамму и площадь — система подберёт устойчивые растения по ярусам и рассчитает количество штук.</p>
+</header>
 
-    <div class="card no-print">
-      <div class="section-title">1. Условия участка и параметры цветника</div>
-      <div class="grid">
-        <div class="field">
-          <label for="area">Площадь цветника (м²)</label>
-          <input type="number" id="area" min="1" max="500" step="0.5" value="10" />
-          <span class="hint">Например: 6, 10 или 25 м²</span>
-        </div>
+<div class="card noprint">
+  <div class="stitle">1. Условия участка и параметры цветника</div>
+  <div class="grid">
+    <div class="f">
+      <label for="area">Площадь цветника (м²)</label>
+      <input type="number" id="area" min="1" max="500" step="0.5" value="10">
+      <span class="hint">Например: 6, 10 или 25 м²</span>
+    </div>
+    <div class="f">
+      <label for="light">Освещение и соседство</label>
+      <select id="light">
+        <option value="sun">Солнце (открытое место)</option>
+        <option value="partshade" selected>Полутень (ажурная тень)</option>
+        <option value="shade">Глубокая тень</option>
+        <option value="birch">Сухая тень / корни берёзы</option>
+      </select>
+    </div>
+    <div class="f">
+      <label for="moisture">Влажность почвы</label>
+      <select id="moisture">
+        <option value="dry">Сухая (песок, без полива)</option>
+        <option value="moderate" selected>Умеренная (обычный грунт)</option>
+        <option value="wet">Высокая (влажная низина, берег)</option>
+      </select>
+    </div>
+    <div class="f">
+      <label for="ph">Кислотность почвы (pH)</label>
+      <select id="ph">
+        <option value="any" selected>Обычная / не знаю (5.5–7.5)</option>
+        <option value="acid">Кислая (торф, хвойный опад)</option>
+        <option value="alkaline">Щелочная / известковая</option>
+      </select>
+    </div>
+    <div class="f">
+      <label for="zone">Климатическая зона</label>
+      <select id="zone">
+        <option value="4" selected>Средняя полоса, Подмосковье (зона 4)</option>
+        <option value="3">Урал, Сибирь, Север (зона 2–3)</option>
+        <option value="5">Черноземье, Поволжье (зона 5)</option>
+        <option value="7">Юг России (зона 6–8)</option>
+      </select>
+    </div>
+    <div class="f">
+      <label for="style">Стиль цветника</label>
+      <select id="style">
+        <option value="natural" selected>Природный / лесной / луговой</option>
+        <option value="classic">Классический миксбордер</option>
+        <option value="rockery">Рокарий / гравийный / склон</option>
+        <option value="all">Любой гармоничный</option>
+      </select>
+    </div>
+    <div class="f">
+      <label for="color">Цветовая гамма</label>
+      <select id="color">
+        <option value="white" selected>Белая + зелень</option>
+        <option value="blue">Сине-голубая и сиреневая</option>
+        <option value="pink">Розово-малиновая и пурпурная</option>
+        <option value="warm">Тёплая (жёлтая, оранжевая)</option>
+        <option value="any">Смешанная природная палитра</option>
+      </select>
+    </div>
+  </div>
 
-        <div class="field">
-          <label for="light">Освещение и соседство</label>
-          <select id="light">
-            <option value="sun">Солнце (открытое место)</option>
-            <option value="partshade" selected>Полутень (ажурная тень)</option>
-            <option value="shade">Глубокая тень</option>
-            <option value="birch">Сухая тень / корни берёзы и крупных деревьев</option>
-          </select>
-        </div>
+  <div class="f">
+    <label for="existingPlants">Растения, которые у вас уже есть или которые вы точно хотите включить (необязательно)</label>
+    <textarea id="existingPlants" placeholder="Например: хоста, астильба, гортензия древовидная, папоротник..."></textarea>
+    <span class="hint">Впишите названия через запятую — система проверит совместимость, включит их в основу и доберёт остальные растения.</span>
+  </div>
 
-        <div class="field">
-          <label for="moisture">Влажность почвы</label>
-          <select id="moisture">
-            <option value="dry">Сухая (песок, склон, без автополива)</option>
-            <option value="moderate" selected>Умеренная (обычный садовый грунт)</option>
-            <option value="wet">Высокая (влажная низина, берег водоёма)</option>
-          </select>
-        </div>
+  <div class="checks">
+    <label class="chk"><input type="checkbox" id="includeShrubs" checked> Добавить структурные кустарники и хвойные (расчёт по ширине кроны)</label>
+    <label class="chk"><input type="checkbox" id="includeBulbs"> Добавить весенние луковичные (крокусы, мускари, подснежники)</label>
+  </div>
 
-        <div class="field">
-          <label for="ph">Кислотность почвы (pH)</label>
-          <select id="ph">
-            <option value="any" selected>Обычная / не знаю (5.5–7.5)</option>
-            <option value="acid">Кислая (торф, хвойный опад, 4.5–6.0)</option>
-            <option value="alkaline">Щелочная / известковая (7.0–8.0)</option>
-          </select>
-        </div>
+  <div class="btns">
+    <button class="bp" onclick="runCalc()">Собрать цветник и рассчитать количество</button>
+    <button class="bs" onclick="nextVariant()">Обновить вариант</button>
+  </div>
+</div>
 
-        <div class="field">
-          <label for="zone">Климатическая зона</label>
-          <select id="zone">
-            <option value="4" selected>Средняя полоса, Подмосковье, СЗ (зона 4)</option>
-            <option value="3">Урал, Сибирь, Север (зона 2–3)</option>
-            <option value="5">Черноземье, Поволжье (зона 5)</option>
-            <option value="7">Юг России, Краснодарский край (зона 6–8)</option>
-          </select>
-        </div>
+<div class="card" id="resCard" style="display:none">
+  <div class="rhead">
+    <div class="stitle" style="margin:0">2. Посадочная ведомость цветника</div>
+    <div class="btns noprint" style="margin:0">
+      <button class="bs" onclick="copyRes()">Скопировать список</button>
+      <button class="bs" onclick="window.print()">Печать / PDF</button>
+    </div>
+  </div>
+  <div class="pills" id="pills"></div>
+  <div id="warns"></div>
+  <div id="tiers"></div>
+  <div class="tot" id="totBar"></div>
+</div>
+</div>
+<div class="toast" id="toast">Ведомость скопирована</div>
 
-        <div class="field">
-          <label for="style">Стиль цветника</label>
-          <select id="style">
-            <option value="natural" selected>Природный / лесной / луговой</option>
-            <option value="classic">Классический / английский миксбордер</option>
+<script>
+const DB=[
+{n:"Айва японская (Хеномелес)",l:"Chaenomeles japonica",t:"s",h:80,w:1.2,li:["sun","partshade"],m:["moderate","dry"],p:[5.5,7.5],z:5,st:["classic","rockery"],c:["warm","pink"],s:"Май–июнь (цветы), осень (плоды)",b:0},
+{n:"Барбарис Тунберга пурпурный",l:"Berberis thunbergii 'Atropurpurea'",t:"s",h:100,w:1.0,li:["sun","partshade"],m:["moderate","dry"],p:[6,7.8],z:4,st:["classic","rockery"],c:["pink"],s:"Май–октябрь (пурпурная листва)",b:1},
+{n:"Барбарис Тунберга желтолистный ('Aurea')",l:"Berberis thunbergii 'Aurea'",t:"s",h:90,w:0.9,li:["sun"],m:["moderate","dry"],p:[6,7.8],z:4,st:["classic","rockery"],c:["warm"],s:"Май–октябрь (жёлтая листва)",b:0},
+{n:"Барбарис Тунберга карликовый ('Bagatelle')",l:"Berberis thunbergii 'Bagatelle'",t:"s",h:40,w:0.5,li:["sun","partshade"],m:["moderate","dry"],p:[6,7.8],z:4,st:["classic","rockery"],c:["pink"],s:"Май–октябрь (бордовый шар)",b:1},
+{n:"Вейгела цветущая",l:"Weigela florida",t:"s",h:150,w:1.8,li:["sun","partshade"],m:["moderate"],p:[6,7.5],z:5,st:["classic"],c:["pink","white"],s:"Май–июнь, повторно в августе",b:0},
+{n:"Гортензия древовидная ('Annabelle')",l:"Hydrangea arborescens 'Annabelle'",t:"s",h:130,w:1.6,li:["partshade","sun","shade"],m:["wet","moderate"],p:[5,6.8],z:3,st:["classic","natural"],c:["white"],s:"Июль–сентябрь (белые шапки)",b:0},
