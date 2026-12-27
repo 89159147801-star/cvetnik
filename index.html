@@ -136,8 +136,8 @@ td{padding:10px 8px;border-bottom:1px solid var(--soft);vertical-align:top}
   </div>
 
   <div class="btns">
-    <button class="bp" onclick="runCalc()">Собрать цветник и рассчитать количество</button>
-    <button class="bs" onclick="nextVariant()">Обновить вариант</button>
+    <button type="button" class="bp" onclick="runCalc()">Собрать цветник и рассчитать количество</button>
+    <button type="button" class="bs" onclick="nextVariant()">Обновить вариант</button>
   </div>
 </div>
 
@@ -145,8 +145,8 @@ td{padding:10px 8px;border-bottom:1px solid var(--soft);vertical-align:top}
   <div class="rhead">
     <div class="stitle" style="margin:0">2. Посадочная ведомость цветника</div>
     <div class="btns noprint" style="margin:0">
-      <button class="bs" onclick="copyRes()">Скопировать список</button>
-      <button class="bs" onclick="window.print()">Печать / PDF</button>
+      <button type="button" class="bs" onclick="copyRes()">Скопировать список</button>
+      <button type="button" class="bs" onclick="window.print()">Печать / PDF</button>
     </div>
   </div>
   <div class="pills" id="pills"></div>
@@ -159,9 +159,9 @@ td{padding:10px 8px;border-bottom:1px solid var(--soft);vertical-align:top}
 
 <script>
 const DB=[
-{n:"Айва японская (Хеномелес)",l:"Chaenomeles japonica",t:"s",h:80,w:1.2,li:["sun","partshade"],m:["moderate","dry"],p:[5.5,7.5],z:5,st:["classic","rockery"],c:["warm","pink"],s:"Май–июнь (цветы), осень (плоды)",b:0},
-{n:"Барбарис Тунберга пурпурный",l:"Berberis thunbergii 'Atropurpurea'",t:"s",h:100,w:1.0,li:["sun","partshade"],m:["moderate","dry"],p:[6,7.8],z:4,st:["classic","rockery"],c:["pink"],s:"Май–октябрь (пурпурная листва)",b:1},
-{n:"Барбарис Тунберга желтолистный ('Aurea')",l:"Berberis thunbergii 'Aurea'",t:"s",h:90,w:0.9,li:["sun"],m:["moderate","dry"],p:[6,7.8],z:4,st:["classic","rockery"],c:["warm"],s:"Май–октябрь (жёлтая листва)",b:0},
-{n:"Барбарис Тунберга карликовый ('Bagatelle')",l:"Berberis thunbergii 'Bagatelle'",t:"s",h:40,w:0.5,li:["sun","partshade"],m:["moderate","dry"],p:[6,7.8],z:4,st:["classic","rockery"],c:["pink"],s:"Май–октябрь (бордовый шар)",b:1},
-{n:"Вейгела цветущая",l:"Weigela florida",t:"s",h:150,w:1.8,li:["sun","partshade"],m:["moderate"],p:[6,7.5],z:5,st:["classic"],c:["pink","white"],s:"Май–июнь, повторно в августе",b:0},
-{n:"Гортензия древовидная ('Annabelle')",l:"Hydrangea arborescens 'Annabelle'",t:"s",h:130,w:1.6,li:["partshade","sun","shade"],m:["wet","moderate"],p:[5,6.8],z:3,st:["classic","natural"],c:["white"],s:"Июль–сентябрь (белые шапки)",b:0},
+{n:"Айва японская (Хеномелес)",l:"Chaenomeles japonica",t:"s",h:80,w:1.2,li:"sun,partshade",m:"moderate,dry",p1:5.5,p2:7.5,z:5,st:"classic,rockery",c:"warm,pink",s:"Май–июнь (цветы), осень (плоды)",b:0},
+{n:"Барбарис Тунберга пурпурный",l:"Berberis thunbergii Atropurpurea",t:"s",h:100,w:1.0,li:"sun,partshade",m:"moderate,dry",p1:6,p2:7.8,z:4,st:"classic,rockery",c:"pink",s:"Май–октябрь (пурпурная листва)",b:1},
+{n:"Барбарис Тунберга желтолистный (Aurea)",l:"Berberis thunbergii Aurea",t:"s",h:90,w:0.9,li:"sun",m:"moderate,dry",p1:6,p2:7.8,z:4,st:"classic,rockery",c:"warm",s:"Май–октябрь (жёлтая листва)",b:0},
+{n:"Барбарис Тунберга карликовый (Bagatelle)",l:"Berberis thunbergii Bagatelle",t:"s",h:40,w:0.5,li:"sun,partshade",m:"moderate,dry",p1:6,p2:7.8,z:4,st:"classic,rockery",c:"pink",s:"Май–октябрь (бордовый шар)",b:1},
+{n:"Вейгела цветущая",l:"Weigela florida",t:"s",h:150,w:1.8,li:"sun,partshade",m:"moderate",p1:6,p2:7.5,z:5,st:"classic",c:"pink,white",s:"Май–июнь, повторно в августе",b:0},
+{n:"Гортензия древовидная (Annabelle)",l:"Hydrangea arborescens Annabelle",t:"s",h:130,w:1.6,li:"partshade,sun,shade",m:"wet,moderate",p1:5,p2:6.8,z:3,st:"classic,natural",c:"white",s:"Июль–сентябрь (белые шапки)",b:0},
