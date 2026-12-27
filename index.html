@@ -12,7 +12,6 @@
       --primary: #4A6B53;
       --primary-hover: #3B5643;
       --primary-light: #E6EDE8;
-      --accent: #7A8B69;
       --text: #2A312C;
       --text-muted: #5F6B63;
       --border: #DCD7CB;
@@ -80,9 +79,6 @@
       font-size: 17px;
       font-weight: 600;
       margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
       color: var(--primary);
     }
 
@@ -97,6 +93,11 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .grid .field {
+      margin-bottom: 0;
     }
 
     label {
@@ -136,17 +137,17 @@
 
     .checkbox-row {
       display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
+      flex-direction: column;
+      gap: 10px;
       margin-top: 8px;
-      padding-top: 12px;
+      padding-top: 14px;
       border-top: 1px solid var(--surface-soft);
     }
 
     .check-label {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       font-size: 14px;
       font-weight: 500;
       cursor: pointer;
@@ -181,7 +182,7 @@
       background: var(--primary);
       color: #FFF;
       flex: 1;
-      min-width: 220px;
+      min-width: 240px;
     }
 
     .btn-primary:hover {
@@ -246,7 +247,9 @@
       border-radius: 8px;
       margin-bottom: 10px;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
+      gap: 6px;
     }
 
     table {
